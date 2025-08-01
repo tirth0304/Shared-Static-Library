@@ -1,0 +1,29 @@
+target: main.o build execute clean
+CC = gcc
+CFLAGS = -Wall
+EXEC = main1
+LIBRARY_NAME = mylib
+ 
+
+%.o: %.c
+	$(CC) -c $< -o $@
+ 
+# Shared library
+SHARED_LIB = lib$(LIBRARY_NAME).so
+ 
+#main:
+#	$(CC) $(CFLAGS) -c main.c
+
+
+# To build the shared library
+build: hello.o here.o bye.o
+	$(CC) -shared -o $(SHARED_LIB) hello.o here.o bye.o
+
+main.o:main.c
+	$(CC) -c main.c 
+execute:
+	$(CC) main.o -o $(EXEC) -L. -l$(LIBRARY_NAME)
+# Clean up generated files
+clean:
+	rm -f *.o
+ 

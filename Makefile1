@@ -1,0 +1,32 @@
+CC = gcc
+CFLAGS = -Wall -g
+LIBRARY_NAME = mylib
+ 
+# Define the source and object files
+SRCS = hello.c here.c bye.c main.c
+OBJS = $(SRCS:.c=.o)
+ 
+# Static library
+STATIC_LIB = lib$(LIBRARY_NAME).a
+ 
+# Define the target executables
+EXEC = main
+ 
+# The default target is to build everything
+all: $(EXEC) $(STATIC_LIB) 
+ 
+# To build the executable (main)
+$(EXEC): $(OBJS) $(STATIC_LIB)
+	$(CC) $(OBJS) -o $(EXEC) -L. -l$(LIBRARY_NAME)
+ 
+# To build the static library (libmylib.a)
+$(STATIC_LIB): hello.o here.o bye.o
+	ar rs $(STATIC_LIB) hello.o here.o bye.o
+ 
+# Clean up generated files
+clean:
+	rm -f $(OBJS) $(EXEC) $(STATIC_LIB)
+ 
+# To generate object files from source
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
